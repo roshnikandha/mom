@@ -1,0 +1,184 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    Arial,
+    sans-serif;
+  background: #f4b3d3;
+  color: #750404;
+  overflow-x: hidden;
+}
+
+.hero {
+  position: relative;
+  min-height: 65vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 60px 16px;
+  background: radial-gradient(circle at top, #d55a98, #cd6599 60%);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(40, 11, 25, 0.18),
+    rgba(212, 109, 109, 0.7)
+  );
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  max-width: 900px;
+  z-index: 2;
+}
+
+h1 {
+  font-size: clamp(28px, 4vw, 48px);
+  line-height: 1.1;
+}
+
+.subtitle {
+  margin-top: 12px;
+  font-size: clamp(14px, 2vw, 18px);
+  opacity: 0.9;
+}
+
+.cta-row {
+  margin-top: 22px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: 1px solid rgba(207, 103, 103, 0.08);
+  background: rgba(192, 88, 88, 0.85);
+  padding: 10px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    background 0.12s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  background: white;
+}
+.primary {
+  background: #ff4fa3;
+  color: rgb(203, 54, 54);
+  border: none;
+}
+.primary:hover {
+  background: #ff2f93;
+}
+
+.tiny {
+  margin-top: 10px;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 28px 16px 60px;
+}
+
+.section {
+  margin-top: 26px;
+  background: rgb(246, 135, 135);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.04);
+}
+
+.section h2 {
+  font-size: 22px;
+  margin-bottom: 14px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.card {
+  padding: 14px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #d94a4a, #fff4fa);
+  border: 1px solid rgba(255, 79, 163, 0.18);
+  line-height: 1.4;
+}
+
+.letter p {
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+.sign {
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+.footer {
+  margin-top: 20px;
+  text-align: center;
+  opacity: 0.7;
+  padding: 16px 0;
+}
+
+/* floating hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 18px;
+  animation: floatUp 3.2s linear forwards;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-110vh) scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* confetti dots */
+.confetti {
+  position: fixed;
+  top: -10px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  animation: fall 2.2s linear forwards;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
